@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A bounded, approximate 3D library interior vignette based only on visible features in IIT Bombay IR's Library panoramas."
+    />
+    <meta name="theme-color" content="#17201f" />
+    <title>IITB-Verse — Library Interior Approximation</title>
+  </head>
+  <body>
+    <main id="library-experience" aria-label="Approximate library interior vignette">
+      <canvas id="library-world" aria-label="Three-dimensional approximate library interior"></canvas>
+
+      <header class="library-topbar">
+        <a class="library-brand" href="./index.html" aria-label="Back to IITB-Verse academic interior concept">
+          <span class="library-brand-mark" aria-hidden="true">IV</span>
+          <span>
+            <strong>IITB-Verse</strong>
+            <small>LIBRARY · APPROXIMATION</small>
+          </span>
+        </a>
+        <span class="library-disclaimer">VISUAL STUDY ONLY · NOT A SURVEY</span>
+      </header>
+
+      <section class="library-room-card" aria-live="polite">
+        <p class="library-eyebrow">BOUNDED PANORAMA-INSPIRED VIGNETTE</p>
+        <h1>Library interior</h1>
+        <p>Approximate single-room study · visible features only</p>
+        <p class="library-note">
+          No unseen rooms, routes, or dimensions are represented as verified.
+        </p>
+      </section>
+
+      <section class="library-map-card" aria-label="Approximate single-room map">
+        <div class="library-map-title">
+          <span class="library-eyebrow">SCHEMATIC · NOT TO SCALE</span>
+          <strong>Vignette bounds</strong>
+        </div>
+        <svg id="library-map" viewBox="0 0 180 120" role="img" aria-label="Single-room approximate schematic map">
+          <rect x="18" y="12" width="144" height="96" rx="5" fill="#e7e4dc" stroke="#66756c" stroke-width="2" />
+          <path d="M25 25V88M155 25V88" stroke="#85aeb0" stroke-width="4" stroke-dasharray="7 4" />
+          <path d="M54 33Q90 12 126 33" fill="none" stroke="#9e7957" stroke-width="8" />
+          <rect x="34" y="76" width="25" height="12" rx="4" fill="#557476" />
+          <rect x="121" y="76" width="25" height="12" rx="4" fill="#557476" />
+          <circle id="library-map-marker" cx="90" cy="82" r="4" fill="#b44f50" stroke="#fff" stroke-width="2" />
+        </svg>
+        <p id="library-location" aria-live="polite">You · Library interior</p>
+      </section>
+
+      <aside class="library-controls" aria-label="Navigation controls">
+        <p class="library-eyebrow">MOVE</p>
+        <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows · <kbd>Shift</kbd> faster</p>
+        <p><kbd>Click</kbd> scene to look · <kbd>Esc</kbd> release · <kbd>R</kbd> reset</p>
+        <button id="library-reset" type="button">Return to starting point</button>
+      </aside>
+
+      <section id="library-welcome" class="library-welcome" aria-labelledby="library-welcome-title">
+        <div class="library-welcome-card">
+          <p class="library-eyebrow">FROM THE OFFICIAL LIBRARY PANORAMAS</p>
+          <h2 id="library-welcome-title">A bounded visual approximation</h2>
+          <p>
+            Explore a single modeled room with visible glazing, lounge seating, a curved
+            display counter, and a raised access landing. This is approximate geometry,
+            not a surveyed reconstruction; spaces beyond the view are left unspecified.
+          </p>
+          <button id="library-start" type="button">Enter library vignette</button>
+          <small>WASD to move · mouse to look · Esc to pause</small>
+        </div>
+      </section>
+
+      <div id="library-status" class="library-status" role="status" aria-live="polite">
+        Ready · approximate library interior
+      </div>
+    </main>
+    <script type="module" src="./src/library/main.ts"></script>
+  </body>
+</html>

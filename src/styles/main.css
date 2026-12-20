@@ -1,0 +1,701 @@
+:root {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: #23322f;
+  background: #d7ddd7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+
+  --ink: #263532;
+  --ink-soft: #66746d;
+  --accent: #aa674b;
+  --accent-dark: #704b3b;
+  --panel: rgba(248, 247, 239, 0.91);
+  --panel-border: rgba(255, 255, 255, 0.76);
+  --shadow: 0 18px 56px rgba(37, 45, 37, 0.15), 0 2px 8px rgba(34, 43, 36, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#experience {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #d7ddd7;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #d59a68;
+  outline-offset: 3px;
+}
+
+#experience {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 60% 4%, rgba(251, 235, 203, 0.53), transparent 36%),
+    linear-gradient(135deg, #dce1dc, #bfc9bf);
+}
+
+#world {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.glass-panel {
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px) saturate(1.08);
+  -webkit-backdrop-filter: blur(18px) saturate(1.08);
+}
+
+.topbar {
+  position: absolute;
+  z-index: 3;
+  top: 24px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.brand-mark,
+.welcome-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 12px;
+  color: #f9f2e5;
+  background: #334842;
+  box-shadow: 0 7px 20px rgba(44, 58, 49, 0.2);
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+}
+
+.brand-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.brand-copy strong {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.brand-copy small {
+  color: #64736a;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.concept-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  color: #43564e;
+  background: rgba(247, 246, 238, 0.8);
+  box-shadow: 0 4px 16px rgba(34, 43, 36, 0.08);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  pointer-events: auto;
+}
+
+.library-vignette-link {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  color: #43564e;
+  background: rgba(247, 246, 238, 0.8);
+  box-shadow: 0 4px 16px rgba(34, 43, 36, 0.08);
+  font-size: 9px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.library-vignette-link span {
+  color: #a96549;
+}
+
+.concept-pill span,
+.status-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #bd8a52;
+  box-shadow: 0 0 0 3px rgba(189, 138, 82, 0.15);
+}
+
+.room-card {
+  position: absolute;
+  z-index: 2;
+  top: 92px;
+  left: 28px;
+  width: min(292px, calc(100vw - 56px));
+  padding: 19px 21px 17px;
+  border-radius: 14px;
+}
+
+.eyebrow {
+  color: #778277;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.room-card h1 {
+  margin: 8px 0 4px;
+  color: var(--ink);
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.room-card > p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.room-card .room-divider {
+  height: 1px;
+  margin: 13px 0 10px;
+  background: #e2e0d7;
+}
+
+.room-card > p.room-note {
+  color: #798078;
+  font-size: 10px;
+}
+
+.map-card {
+  position: absolute;
+  z-index: 2;
+  right: 28px;
+  bottom: 28px;
+  width: 286px;
+  padding: 15px 16px 13px;
+  border-radius: 14px;
+}
+
+.map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.map-heading h2 {
+  margin: 3px 0 0;
+  color: var(--ink);
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.floor-switch {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #e5e3d9;
+  border-radius: 9px;
+  background: rgba(234, 232, 221, 0.72);
+}
+
+.floor-button {
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: #788078;
+  background: transparent;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.floor-button.is-active {
+  color: #f5f2e9;
+  background: #40594e;
+  box-shadow: 0 2px 5px rgba(37, 54, 45, 0.18);
+}
+
+.map-svg-wrap {
+  overflow: hidden;
+  border: 1px solid rgba(132, 143, 129, 0.18);
+  border-radius: 9px;
+  background: #e7e5dc;
+}
+
+#floor-map {
+  display: block;
+  width: 100%;
+  height: 137px;
+}
+
+.map-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 9px;
+  color: #66736b;
+  font-size: 10px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border: 2px solid #fff9ee;
+  border-radius: 50%;
+  background: #a95e43;
+  box-shadow: 0 0 0 1px #a95e43;
+}
+
+.controls-card {
+  position: absolute;
+  z-index: 2;
+  bottom: 28px;
+  left: 28px;
+  width: 292px;
+  padding: 15px 17px 13px;
+  border-radius: 14px;
+}
+
+.controls-title,
+.control-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icon-button {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #d9d9cf;
+  border-radius: 50%;
+  color: #69756e;
+  background: rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.key-guide {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.key-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.key-cluster > span {
+  display: flex;
+  gap: 3px;
+}
+
+kbd {
+  min-width: 20px;
+  padding: 3px 4px;
+  border: 1px solid #d9d8cf;
+  border-radius: 4px;
+  color: #667169;
+  background: #f7f5ec;
+  box-shadow: 0 1px 0 #d9d8cf;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.guide-label {
+  color: #717b73;
+  font-size: 10px;
+}
+
+.mouse-icon {
+  position: relative;
+  width: 14px;
+  height: 20px;
+  margin-left: 9px;
+  border: 1.5px solid #718077;
+  border-radius: 8px;
+}
+
+.mouse-icon i {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: #718077;
+}
+
+.help-details {
+  margin: 11px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid #e1dfd5;
+  color: #647168;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.control-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e1dfd5;
+  color: #758077;
+  font-size: 9px;
+}
+
+.control-foot kbd {
+  min-width: 0;
+  padding: 3px 5px;
+  font-size: 7px;
+}
+
+.text-button {
+  padding: 3px 0 3px 8px;
+  border: 0;
+  color: #52675d;
+  background: transparent;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.text-button span {
+  margin-left: 4px;
+  color: #a96549;
+}
+
+.status-line {
+  position: absolute;
+  z-index: 2;
+  bottom: 18px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  color: #f8f6ef;
+  text-shadow: 0 1px 5px rgba(30, 43, 38, 0.7);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.status-indicator {
+  width: 6px;
+  height: 6px;
+  background: #d8c28c;
+  box-shadow: 0 0 0 3px rgba(216, 194, 140, 0.18);
+}
+
+.welcome-layer {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(90deg, rgba(28, 40, 37, 0.12), rgba(28, 40, 37, 0.02));
+}
+
+.welcome-layer[hidden],
+.toast[hidden] {
+  display: none;
+}
+
+.welcome-card {
+  width: min(434px, 100%);
+  padding: 31px 35px 25px;
+  border-radius: 19px;
+  background: rgba(248, 247, 239, 0.95);
+}
+
+.welcome-mark {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  font-size: 17px;
+}
+
+.welcome-card > .eyebrow {
+  margin: 0 0 10px;
+}
+
+.welcome-card h2 {
+  margin: 0;
+  color: #263632;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: clamp(29px, 4vw, 37px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+}
+
+.welcome-copy {
+  max-width: 340px;
+  margin: 14px 0 21px;
+  color: #66736b;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.primary-button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 45px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9px;
+  color: #fcf8ee;
+  background: #40584e;
+  box-shadow: 0 8px 20px rgba(52, 74, 63, 0.19);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  background: #30483e;
+}
+
+.primary-button span {
+  color: #e2c89d;
+  font-size: 17px;
+}
+
+.welcome-foot {
+  margin: 15px 0 0;
+  color: #718077;
+  font-size: 9px;
+  text-align: center;
+}
+
+.welcome-foot span {
+  padding: 0 4px;
+  color: #bd8b64;
+}
+
+.welcome-disclaimer {
+  margin: 18px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #e3e1d8;
+  color: #7a8078;
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.toast {
+  position: absolute;
+  z-index: 7;
+  top: 82px;
+  left: 50%;
+  max-width: min(400px, calc(100vw - 30px));
+  padding: 10px 15px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  color: #f6f1e7;
+  background: rgba(42, 59, 52, 0.92);
+  box-shadow: 0 8px 28px rgba(27, 38, 33, 0.2);
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .concept-pill {
+    min-height: 30px;
+    padding: 0 9px;
+    font-size: 7px;
+  }
+
+  .topbar-actions {
+    gap: 5px;
+  }
+
+  .library-vignette-link {
+    min-height: 30px;
+    padding: 0 8px;
+    font-size: 8px;
+  }
+
+  .room-card {
+    top: 66px;
+    left: 14px;
+    width: min(245px, calc(100vw - 28px));
+    padding: 13px 15px;
+  }
+
+  .room-card h1 {
+    font-size: 18px;
+  }
+
+  .room-card .room-divider,
+  .room-card > p.room-note {
+    display: none;
+  }
+
+  .controls-card {
+    bottom: 13px;
+    left: 14px;
+    width: 236px;
+    padding: 12px 13px 10px;
+  }
+
+  .map-card {
+    right: 14px;
+    bottom: 13px;
+    width: min(234px, calc(100vw - 278px));
+    min-width: 185px;
+    padding: 11px 12px 9px;
+  }
+
+  #floor-map {
+    height: 102px;
+  }
+
+  .map-heading h2 {
+    font-size: 13px;
+  }
+
+  .map-legend {
+    padding-top: 6px;
+    font-size: 9px;
+  }
+
+  .status-line {
+    bottom: 5px;
+    left: 50%;
+    font-size: 8px;
+  }
+
+  .welcome-card {
+    padding: 25px 24px 20px;
+  }
+}
+
+@media (max-width: 440px) {
+  .concept-pill {
+    display: none;
+  }
+
+  .controls-card {
+    width: 166px;
+  }
+
+  .controls-card .guide-label,
+  .controls-card .mouse-icon,
+  .controls-card .control-foot > span {
+    display: none;
+  }
+
+  .map-card {
+    width: min(190px, calc(100vw - 194px));
+    min-width: 0;
+  }
+
+  .room-card {
+    width: min(215px, calc(100vw - 28px));
+  }
+}

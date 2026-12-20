@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore a conceptual, browser-based academic interior. This is not a verified IIT Bombay floor plan."
+    />
+    <meta name="theme-color" content="#101a1b" />
+    <title>IITB-Verse — Academic Interior Concept</title>
+  </head>
+  <body>
+    <main id="experience" aria-label="Conceptual academic interior explorer">
+      <canvas id="world" aria-label="Three-dimensional conceptual interior"></canvas>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="IITB-Verse home">
+          <span class="brand-mark" aria-hidden="true">IV</span>
+          <span class="brand-copy">
+            <strong>IITB-Verse</strong>
+            <small>INTERIOR STUDY · CONCEPT</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <a class="library-vignette-link" href="./library.html">Open library vignette <span aria-hidden="true">↗</span></a>
+          <div class="concept-pill"><span></span> CONCEPTUAL WORLD</div>
+        </div>
+      </header>
+
+      <section class="room-card glass-panel" aria-live="polite">
+        <div class="eyebrow">YOU ARE EXPLORING</div>
+        <h1 id="room-name">Grand Atrium</h1>
+        <p id="floor-name">Ground level · conceptual layout</p>
+        <div class="room-divider"></div>
+        <p class="room-note">A speculative academic interior, not a verified campus plan.</p>
+      </section>
+
+      <section class="map-card glass-panel" aria-label="Conceptual floor map">
+        <div class="map-heading">
+          <div>
+            <div class="eyebrow">WAYFINDING</div>
+            <h2>Floor map</h2>
+          </div>
+          <div class="floor-switch" role="group" aria-label="Choose map floor">
+            <button type="button" class="floor-button is-active" data-map-floor="0" aria-pressed="true">G</button>
+            <button type="button" class="floor-button" data-map-floor="1" aria-pressed="false">1</button>
+          </div>
+        </div>
+        <div class="map-svg-wrap">
+          <svg id="floor-map" viewBox="0 0 220 140" role="img" aria-label="Schematic map; not to scale"></svg>
+        </div>
+        <div class="map-legend"><span class="legend-dot"></span><span id="map-location">You · Ground level</span></div>
+      </section>
+
+      <aside class="controls-card glass-panel" aria-label="Movement controls">
+        <div class="controls-title">
+          <span class="eyebrow">QUICK CONTROLS</span>
+          <button type="button" id="help-toggle" class="icon-button" aria-expanded="false" aria-label="Show control details">?</button>
+        </div>
+        <div class="key-guide" aria-hidden="true">
+          <span class="key-cluster"><kbd>W</kbd><span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></span>
+          <span class="guide-label">move</span>
+          <span class="mouse-icon" aria-hidden="true"><i></i></span>
+          <span class="guide-label">look</span>
+        </div>
+        <p id="help-details" class="help-details" hidden>WASD / arrow keys to move · mouse to look · Shift to move faster · Esc to release the mouse · R to return to the atrium.</p>
+        <div class="control-foot">
+          <span><kbd>SHIFT</kbd> sprint</span>
+          <button type="button" id="reset-button" class="text-button">Return to atrium <span aria-hidden="true">↗</span></button>
+        </div>
+      </aside>
+
+      <div class="status-line" role="status" aria-live="polite">
+        <span class="status-indicator"></span><span id="status-text">Scene ready</span>
+      </div>
+
+      <section id="welcome" class="welcome-layer" aria-labelledby="welcome-title">
+        <div class="welcome-card glass-panel">
+          <div class="welcome-mark" aria-hidden="true">IV</div>
+          <p class="eyebrow">A WALK THROUGH IDEAS</p>
+          <h2 id="welcome-title">Find your way<br />through the atrium.</h2>
+          <p class="welcome-copy">Move through a bright, imagined academic interior, from the skylit commons to studios and study rooms across two levels.</p>
+          <button type="button" id="start-button" class="primary-button">Start exploring <span aria-hidden="true">→</span></button>
+          <p class="welcome-foot">WASD to move <span>·</span> mouse to look <span>·</span> Esc to pause</p>
+          <p class="welcome-disclaimer">Concept geometry and room labels only — not a surveyed or verified IIT Bombay floor plan.</p>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
